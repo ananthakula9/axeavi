@@ -6,6 +6,7 @@
 <title>AXEAVI - Minecraft Creator</title>
 <meta name="description" content="AXEAVI makes Minecraft videos and gameplay challenges. Watch the newest uploads, catch every video and follow the channel.">
 <meta name="theme-color" content="#fbf4f1">
+<script>try{if(localStorage.getItem("axeavi-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <meta property="og:title" content="AXEAVI - Minecraft Creator">
 <meta property="og:description" content="Minecraft videos, challenges and more. New uploads land on YouTube first.">
 <meta property="og:type" content="website">
@@ -17,8 +18,10 @@
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="effects.css?v=1">
 </head>
 <body>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><i class="px p1"></i><i class="px p2"></i><i class="px p3"></i><i class="px p4"></i><i class="px p5"></i><i class="px p6"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" id="top">
@@ -33,6 +36,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="top-side">
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Turn dark mode on" aria-pressed="false"><svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
       <a class="pill-btn" href="https://www.youtube.com/@RealAxeAviX?sub_confirmation=1" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">&#8599;</span></a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
     </div>
@@ -178,5 +182,6 @@
 </footer>
 
 <script src="script.js?v=2" defer></script>
+<script src="effects.js?v=1" defer></script>
 </body>
 </html>
