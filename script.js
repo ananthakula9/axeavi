@@ -10,7 +10,7 @@
   var CHANNEL_URL = "https://www.youtube.com/@RealAxeAviX";
   var FEED_URL =
     "https://www.youtube.com/feeds/videos.xml?channel_id=UCLwcAgbj_w4wlm5YsAXdReg";
-  var CACHE_KEY = "axeavi-videos-v1";
+  var CACHE_KEY = "axeavi-videos-v2";
   var CACHE_TTL = 10 * 60 * 1000;
   var LIMIT = 12;
 
@@ -19,9 +19,9 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ---------- header state ---------- */
-  var bar = doc.querySelector(".bar");
+  var top = doc.querySelector(".top");
   function onScroll() {
-    if (bar) bar.classList.toggle("is-stuck", (window.pageYOffset || 0) > 10);
+    if (top) top.classList.toggle("is-stuck", (window.pageYOffset || 0) > 10);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -56,7 +56,7 @@
       setMenu(false);
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 880) setMenu(false);
+      if (window.innerWidth > 860) setMenu(false);
     });
   }
 
@@ -102,7 +102,7 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
     revealEls.forEach(function (el) {
       revealObserver.observe(el);
@@ -303,10 +303,7 @@
     var date = parseDate(video.published);
     if (heroThumb) heroThumb.src = thumbUrl(video.id, "maxresdefault");
     if (heroTitle) heroTitle.textContent = video.title;
-    if (heroDate) {
-      heroDate.textContent =
-        (date ? prettyDate(date) + " / " : "") + "Watch on YouTube \u2197";
-    }
+    if (heroDate) heroDate.textContent = date ? "/ " + prettyDate(date) : "";
     if (heroPoster) {
       heroPoster.setAttribute("aria-label", "Watch on YouTube: " + video.title);
     }
@@ -337,6 +334,72 @@
     return bestViews > 0 ? best : null;
   }
 
+  function el(tag, className, text) {
+    var node = doc.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function buildRow(video, index, topId, now) {
+    var item = el("li", "row");
+    var link = el("a", "row-link");
+    link.href = video.link || watchUrl(video.id);
+    link.target = "_blank";
+    link.rel = "noopener";
+
+    link.appendChild(el("span", "row-no", (index < 9 ? "0" : "") + (index + 1)));
+
+    var thumb = el("span", "row-thumb");
+    var img = doc.createElement("img");
+    img.src = thumbUrl(video.id, "maxresdefault");
+    img.alt = "";
+    img.width = 640;
+    img.height = 360;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", function () {
+      if (img.src.indexOf("maxresdefault") !== -1) {
+        img.src = thumbUrl(video.id, "hqdefault");
+      }
+    });
+    thumb.appendChild(img);
+    var play = el("span", "row-play");
+    play.setAttribute("aria-hidden", "true");
+    play.innerHTML = '<svg viewBox="0 0 16 16" focusable="false"><path d="M4 2v12l10-6z"/></svg>';
+    thumb.appendChild(play);
+    link.appendChild(thumb);
+
+    var main = el("span", "row-main");
+
+    var date = parseDate(video.published);
+    var isNew = !!(date && now - date.getTime() < 10 * 24 * 60 * 60 * 1000);
+    if (isNew || (topId && video.id === topId)) {
+      var tags = el("span", "row-tags");
+      if (isNew) tags.appendChild(el("span", "tag tag--new", "New"));
+      if (topId && video.id === topId) tags.appendChild(el("span", "tag tag--top", "Most viewed"));
+      main.appendChild(tags);
+    }
+
+    main.appendChild(el("span", "row-title", video.title));
+
+    var views = prettyViews(video.views);
+    if (date || views) {
+      var meta = el("span", "row-meta");
+      if (date) meta.appendChild(el("span", "", prettyDate(date)));
+      if (views) meta.appendChild(el("span", "", views));
+      main.appendChild(meta);
+    }
+    link.appendChild(main);
+
+    var go = el("span", "row-go", "\u2197");
+    go.setAttribute("aria-hidden", "true");
+    link.appendChild(go);
+
+    item.appendChild(link);
+    return item;
+  }
+
   function renderVideos() {
     if (!grid) return;
     var now = Date.now();
@@ -345,83 +408,7 @@
     var fragment = doc.createDocumentFragment();
 
     videos.forEach(function (video, index) {
-      var card = doc.createElement("a");
-      card.className = "vcard";
-      card.href = video.link || watchUrl(video.id);
-      card.target = "_blank";
-      card.rel = "noopener";
-
-      var thumb = doc.createElement("div");
-      thumb.className = "vthumb";
-
-      var img = doc.createElement("img");
-      img.src = thumbUrl(video.id, "maxresdefault");
-      img.alt = "";
-      img.width = 1280;
-      img.height = 720;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.addEventListener("error", function () {
-        if (img.src.indexOf("maxresdefault") !== -1) {
-          img.src = thumbUrl(video.id, "hqdefault");
-        }
-      });
-      thumb.appendChild(img);
-
-      var num = doc.createElement("span");
-      num.className = "vnum";
-      num.setAttribute("aria-hidden", "true");
-      num.textContent = (index < 9 ? "0" : "") + (index + 1);
-      thumb.appendChild(num);
-
-      var date = parseDate(video.published);
-      if (date && now - date.getTime() < 10 * 24 * 60 * 60 * 1000) {
-        var fresh = doc.createElement("span");
-        fresh.className = "vnew";
-        fresh.textContent = "New";
-        thumb.appendChild(fresh);
-      }
-
-      if (topId && video.id === topId) {
-        var topTag = doc.createElement("span");
-        topTag.className = "vtop";
-        topTag.textContent = "Most viewed";
-        thumb.appendChild(topTag);
-      }
-
-      var play = doc.createElement("span");
-      play.className = "vplay";
-      play.setAttribute("aria-hidden", "true");
-      play.innerHTML =
-        '<svg viewBox="0 0 16 16" focusable="false"><path d="M4 2v12l10-6z"/></svg>';
-      thumb.appendChild(play);
-
-      var body = doc.createElement("div");
-      body.className = "vbody";
-
-      var title = doc.createElement("h3");
-      title.className = "vtitle";
-      title.textContent = video.title;
-      body.appendChild(title);
-
-      var meta = doc.createElement("p");
-      meta.className = "vmeta";
-      if (date) {
-        var d = doc.createElement("span");
-        d.textContent = prettyDate(date);
-        meta.appendChild(d);
-      }
-      var views = prettyViews(video.views);
-      if (views) {
-        var v = doc.createElement("span");
-        v.textContent = views;
-        meta.appendChild(v);
-      }
-      if (meta.childNodes.length) body.appendChild(meta);
-
-      card.appendChild(thumb);
-      card.appendChild(body);
-      fragment.appendChild(card);
+      fragment.appendChild(buildRow(video, index, topId, now));
     });
 
     grid.textContent = "";
@@ -431,14 +418,12 @@
   function showError() {
     if (!grid) return;
     grid.textContent = "";
-    var note = doc.createElement("p");
-    note.className = "status";
+    var note = el("li", "status");
     note.appendChild(doc.createTextNode("The uploads could not load right now. "));
-    var link = doc.createElement("a");
+    var link = el("a", "", "Watch on YouTube \u2197");
     link.href = CHANNEL_URL + "/videos";
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "Watch on YouTube \u2197";
     note.appendChild(link);
     grid.appendChild(note);
   }
@@ -452,12 +437,12 @@
 
   if (sortBar) {
     sortBar.addEventListener("click", function (e) {
-      var btn = e.target.closest(".sort-btn");
+      var btn = e.target.closest(".switch-btn");
       if (!btn) return;
       var mode = btn.getAttribute("data-sort") === "views" ? "views" : "new";
       if (mode === sortMode) return;
       sortMode = mode;
-      Array.prototype.slice.call(sortBar.querySelectorAll(".sort-btn")).forEach(function (b) {
+      Array.prototype.slice.call(sortBar.querySelectorAll(".switch-btn")).forEach(function (b) {
         var on = b === btn;
         b.classList.toggle("is-on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
