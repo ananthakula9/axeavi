@@ -1,0 +1,149 @@
+/* ============================================================
+   AXEAVI - liquid glass, yellow motion and Minecraft pixel touches
+   Loaded after styles.css. Light theme stays the default;
+   html.dark (the sun/moon button) turns the lights off.
+   ============================================================ */
+
+:root{
+  --glass:rgba(255,255,255,.5);
+  --glass-line:rgba(255,255,255,.78);
+  --glass-hi:rgba(255,255,255,.7);
+  --deep:#13110e;
+  --lite:#fbf4f1;
+}
+html.dark{
+  --paper:#141017;
+  --paper-2:#1f1a23;
+  --ink:#f8f2ec;
+  --ink-2:#ddd3d0;
+  --muted:#a99ca3;
+  --line:rgba(248,242,236,.16);
+  --line-strong:rgba(248,242,236,.42);
+  --glass:rgba(255,255,255,.07);
+  --glass-line:rgba(255,255,255,.17);
+  --glass-hi:rgba(255,255,255,.28);
+}
+
+body{transition:background-color .35s ease,color .35s ease}
+::selection{color:var(--deep)}
+html.dark ::selection{color:var(--deep)}
+
+/* ---------- living background: yellow liquid blobs + pixel grid ---------- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.62;will-change:transform}
+.bg .b1{width:52vw;height:52vw;max-width:760px;max-height:760px;left:-16vw;top:-18vw;background:radial-gradient(circle,rgba(255,214,51,.9) 0%,rgba(255,214,51,0) 68%);animation:blob1 22s ease-in-out infinite alternate}
+.bg .b2{width:44vw;height:44vw;max-width:640px;max-height:640px;right:-14vw;top:18vh;background:radial-gradient(circle,rgba(234,15,88,.42) 0%,rgba(234,15,88,0) 68%);animation:blob2 26s ease-in-out infinite alternate}
+.bg .b3{width:46vw;height:46vw;max-width:680px;max-height:680px;left:16vw;bottom:-24vw;background:radial-gradient(circle,rgba(255,214,51,.7) 0%,rgba(255,214,51,0) 68%);animation:blob3 30s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(19,17,14,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(19,17,14,.055) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 0%,transparent 74%);mask-image:radial-gradient(ellipse at 50% 18%,#000 0%,transparent 74%)}
+html.dark .bg .blob{opacity:.32}
+html.dark .bg::after{background-image:linear-gradient(rgba(248,242,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(248,242,236,.06) 1px,transparent 1px)}
+@keyframes blob1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(9vw,7vh) scale(1.12)}100%{transform:translate(3vw,14vh) scale(.94)}}
+@keyframes blob2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8vw,10vh) scale(1.15)}100%{transform:translate(-3vw,-6vh) scale(.95)}}
+@keyframes blob3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(10vw,-8vh) scale(1.1)}100%{transform:translate(-6vw,-4vh) scale(.9)}}
+
+/* floating pixel blocks (Minecraft steps: each move is a jump) */
+.bg .px{position:absolute;width:10px;height:10px;opacity:.85;box-shadow:0 0 14px rgba(255,214,51,.6);animation:floatY 9s steps(14,end) infinite alternate}
+.bg .p1{left:8%;top:72%;background:#ffd633}
+.bg .p2{left:22%;top:38%;background:#ea0f58;width:8px;height:8px;animation-duration:11s}
+.bg .p3{left:46%;top:82%;background:#ffd633;animation-duration:8s}
+.bg .p4{left:68%;top:28%;background:#ffd633;width:12px;height:12px;animation-duration:12s}
+.bg .p5{left:84%;top:64%;background:#ea0f58;width:8px;height:8px;animation-duration:10s}
+.bg .p6{left:34%;top:54%;background:#ffd633;animation-duration:13s}
+@keyframes floatY{0%{transform:translateY(0)}50%{transform:translateY(-46px)}100%{transform:translateY(-14px)}}
+
+/* ---------- liquid glass header ---------- */
+.top{background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px clamp(10px,2vw,20px) 0}
+.top.is-stuck{background:transparent;border-color:transparent}
+.top-in{
+  height:64px;padding-inline:clamp(16px,2.4vw,26px);
+  background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;
+  backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:0 14px 40px -18px rgba(19,17,14,.35),inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(255,255,255,.22);
+  transition:height .25s ease,background-color .3s ease,border-color .3s ease,box-shadow .25s ease;
+}
+.top.is-stuck .top-in{height:58px;box-shadow:0 20px 48px -18px rgba(19,17,14,.45),inset 0 1px 0 var(--glass-hi)}
+
+/* ---------- light / dark button ---------- */
+.theme-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line-strong);border-radius:50%;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;transition:transform .2s ease,border-color .2s ease,background-color .2s ease}
+.theme-btn:hover{transform:translateY(-2px) rotate(-10deg);border-color:var(--accent-2)}
+.theme-btn svg{position:absolute;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.9,.3,1.3),opacity .3s ease}
+.theme-btn .ico-sun{opacity:1;transform:rotate(0) scale(1);color:var(--ink)}
+.theme-btn .ico-moon{opacity:0;transform:rotate(-90deg) scale(.4);color:var(--ink)}
+html.dark .theme-btn .ico-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+html.dark .theme-btn .ico-moon{opacity:1;transform:rotate(0) scale(1);color:var(--accent-2)}
+
+/* ---------- glass cards ---------- */
+.stats{
+  display:inline-flex;background:var(--glass);border:1px solid var(--glass-line);border-radius:22px;
+  padding:20px clamp(18px,2.6vw,30px);
+  backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 20px 50px -30px rgba(19,17,14,.5),inset 0 1px 0 var(--glass-hi);
+}
+.about-side{
+  padding:clamp(18px,2.4vw,28px);border-radius:28px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);
+  box-shadow:0 28px 66px -34px rgba(19,17,14,.5),inset 0 1px 0 var(--glass-hi);
+}
+.about-side .figures{border-top:1px solid var(--line-strong);border-left:0}
+.about-side .figures div{padding:16px 16px 14px}
+.about-side .contact li{border-top-color:var(--line)}
+.switch{background:var(--glass);border-color:var(--glass-line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 var(--glass-hi)}
+
+/* ---------- hero frame: glass rim, sweep shine, pulsing play halo ---------- */
+.frame-link{border:1px solid var(--glass-line);box-shadow:0 34px 70px -30px rgba(19,17,14,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.frame-link::after{content:"";position:absolute;top:0;left:-70%;width:44%;height:100%;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .75s ease}
+.frame-link:hover::after{left:130%}
+.frame-play::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--accent-2);opacity:0;animation:ringPulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes ringPulse{0%{transform:scale(.8);opacity:.85}70%{transform:scale(1.35);opacity:0}100%{transform:scale(1.35);opacity:0}}
+
+/* ---------- yellow glass buttons ---------- */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+.btn:hover::after{left:140%}
+.btn--ink:hover{background:var(--accent-2);color:var(--deep);box-shadow:4px 4px 0 var(--deep)}
+.btn--accent:hover{box-shadow:4px 4px 0 var(--lite)}
+.pill-btn:hover{background:var(--accent-2);color:var(--deep);box-shadow:3px 3px 0 var(--deep)}
+.tag--new{color:var(--deep)}
+.btn--accent{color:var(--deep)}
+html.dark .frame-link:hover .frame-play{background:var(--deep)}
+html.dark .frame-link:hover .frame-play svg{fill:var(--accent-2)}
+
+/* ---------- upload rows: glass on hover, yellow pixel bar ---------- */
+.row-link{border-radius:14px;transition:padding .22s ease,background-color .22s ease,box-shadow .22s ease,backdrop-filter .22s ease}
+.row-link:hover{background:var(--glass);box-shadow:inset 5px 0 0 var(--accent-2),0 14px 34px -24px rgba(19,17,14,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.band-in b{animation:pip 1.8s steps(2,end) infinite}
+@keyframes pip{0%{color:var(--accent-2)}100%{color:var(--accent)}}
+
+/* reveal: blocky Minecraft steps */
+.reveal{transition:opacity .55s steps(4,end),transform .55s steps(5,end)}
+
+/* ---------- dark contact block: liquid yellow glow ---------- */
+.close{position:relative;overflow:hidden;background:#100c12;color:var(--lite);border-top-color:#100c12}
+.close::before,.close::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.close::before{width:60vw;height:60vw;max-width:760px;max-height:760px;left:-12vw;top:-22vw;background:radial-gradient(circle,rgba(255,214,51,.34) 0%,rgba(255,214,51,0) 66%);animation:blob2 20s ease-in-out infinite alternate}
+.close::after{width:42vw;height:42vw;max-width:560px;max-height:560px;right:-10vw;bottom:-18vw;background:radial-gradient(circle,rgba(234,15,88,.4) 0%,rgba(234,15,88,0) 66%);animation:blob1 24s ease-in-out infinite alternate}
+.close-in{position:relative;z-index:1}
+
+/* ---------- yellow cursor glow + pixel sparks ---------- */
+.cursor-glow{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:opacity .3s ease;will-change:transform;background:radial-gradient(circle,rgba(255,214,51,.8) 0%,rgba(255,214,51,.3) 42%,rgba(255,214,51,0) 70%)}
+.cursor-ring{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border:1px solid rgba(19,17,14,.4);border-radius:2px;background:var(--accent-2);pointer-events:none;z-index:71;opacity:0;transition:opacity .3s ease,width .18s ease,height .18s ease,margin .18s ease,border-radius .18s ease,background-color .18s ease,border-color .18s ease;will-change:transform}
+.cursor-ring.is-hover{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,214,51,.3);border-color:var(--accent-2)}
+.spark{position:fixed;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;z-index:72;pointer-events:none;animation:spark .6s steps(6,end) forwards}
+@keyframes spark{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+
+/* ---------- small screens ---------- */
+@media (max-width:860px){
+  .nav{inset:80px 14px auto 14px}
+}
+@media (max-width:640px){
+  .top-side .pill-btn{display:none}
+  .theme-btn{width:38px;height:38px}
+  .stats{padding:16px 18px}
+  html.dark .top-in{background:rgba(30,24,34,.72)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bg .blob,.bg .px,.frame-play::after,.band-in b,.close::before,.close::after{animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
