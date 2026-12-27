@@ -1,4 +1,4 @@
-/* AXEAVI - liquid glass extras: light/dark switch, yellow cursor glow, pixel click sparks */
+/* AXEAVI - liquid glass extras: light/dark switch, XP scroll bar, yellow cursor glow, pixel sparks */
 
 (function () {
   "use strict";
@@ -35,6 +35,21 @@
     btn.addEventListener("click", function () {
       applyTheme(!root.classList.contains("dark"), true);
     });
+  }
+
+  /* ---------- Minecraft experience bar: fills as you scroll ---------- */
+  var xpFill = doc.getElementById("xp-fill");
+  if (xpFill) {
+    var onXp = function () {
+      var room = doc.documentElement.scrollHeight - window.innerHeight;
+      var part = room > 0 ? (window.pageYOffset || 0) / room : 0;
+      if (part < 0) part = 0;
+      if (part > 1) part = 1;
+      xpFill.style.width = (part * 100).toFixed(2) + "%";
+    };
+    window.addEventListener("scroll", onXp, { passive: true });
+    window.addEventListener("resize", onXp);
+    onXp();
   }
 
   /* ---------- yellow glowing cursor + pixel sparks (mouse only) ---------- */
