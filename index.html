@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXEAVI - Minecraft Content Creator</title>
+<title>AXEAVI - Minecraft Creator</title>
 <meta name="description" content="AXEAVI makes Minecraft videos and gameplay challenges. Watch the newest uploads, catch every video and follow the channel.">
-<meta name="theme-color" content="#070b16">
-<meta property="og:title" content="AXEAVI - Minecraft Content Creator">
+<meta name="theme-color" content="#f1ede3">
+<meta property="og:title" content="AXEAVI - Minecraft Creator">
 <meta property="og:description" content="Minecraft videos, challenges and more. New uploads land on YouTube first.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,25 +15,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar" id="top">
-  <div class="wrap bar-in">
-    <a class="brand" href="#top" aria-label="AXEAVI - home">
-      <img src="channel-logo.webp" alt="" width="40" height="40">
-      <span>AXE<i>AVI</i></span>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="mark" href="#top" aria-label="AXEAVI - home">
+      <img src="channel-logo.webp" alt="" width="34" height="34">
+      <span>AXEAVI</span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#videos">Videos</a>
+      <a href="#uploads">Uploads</a>
       <a href="#about">About</a>
-      <a href="#links">Links</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="bar-side">
-      <a class="btn btn--lime btn--s" href="https://www.youtube.com/@RealAxeAviX?sub_confirmation=1" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">&#8599;</span></a>
+    <div class="top-side">
+      <a class="pill-btn" href="https://www.youtube.com/@RealAxeAviX?sub_confirmation=1" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">&#8599;</span></a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
@@ -41,20 +41,19 @@
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="wrap hero-in">
-      <div class="hero-copy">
-        <p class="pill"><span class="dot" aria-hidden="true"></span> Minecraft creator <i>/</i> India</p>
-        <h1 id="hero-title"><span>AXE</span><span class="hl">AVI</span></h1>
-        <p class="hero-text">I upload Minecraft videos. Challenges, random worlds and other exciting games. <strong>New episodes land on YouTube first.</strong></p>
-        <div class="hero-btns">
-          <a class="btn btn--lime btn--l" id="hero-play" href="https://www.youtube.com/watch?v=GiXcGa5LN34" target="_blank" rel="noopener">
+  <!-- LEAD -->
+  <section class="lead" aria-labelledby="lead-title">
+    <div class="wrap lead-in">
+      <div class="lead-copy">
+        <p class="eyebrow"><span>Minecraft creator</span><i aria-hidden="true">/</i><span>India</span><i aria-hidden="true">/</i><span>Since 2026</span></p>
+        <h1 id="lead-title">Random worlds.<br><em>Real reactions.</em></h1>
+        <p class="lead-text">I am AXEAVI. I play Minecraft, bend the rules a little, and upload what happened. Challenges, strange worlds and other games &mdash; new episodes land on YouTube first.</p>
+        <div class="lead-actions">
+          <a class="btn btn--ink" id="hero-play" href="https://www.youtube.com/watch?v=GiXcGa5LN34" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2v12l10-6z"/></svg>
             Watch the newest video
           </a>
-          <a class="btn btn--ghost btn--l" href="https://www.youtube.com/@RealAxeAviX" target="_blank" rel="noopener">Visit the channel <span aria-hidden="true">&#8599;</span></a>
+          <a class="text-link" href="https://www.youtube.com/@RealAxeAviX" target="_blank" rel="noopener">Visit the channel <span aria-hidden="true">&#8599;</span></a>
         </div>
         <dl class="stats">
           <div><dt>Subscribers</dt><dd>404</dd></div>
@@ -63,136 +62,121 @@
         </dl>
       </div>
 
-      <div class="hero-card">
-        <a class="poster" id="hero-poster" href="https://www.youtube.com/watch?v=GiXcGa5LN34" target="_blank" rel="noopener" aria-label="Watch the newest AXEAVI video on YouTube">
-          <img id="hero-thumb" src="https://i.ytimg.com/vi/GiXcGa5LN34/maxresdefault.jpg" alt="Thumbnail of the newest AXEAVI video" width="1280" height="720" fetchpriority="high" decoding="async">
-          <span class="shade" aria-hidden="true"></span>
-          <span class="tag" id="hero-tag">Newest upload</span>
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 2v12l10-6z"/></svg></span>
-          <span class="cap">
-            <span class="cap-k" id="hero-date">Watch on YouTube &#8599;</span>
-            <span class="cap-t" id="hero-video-title">Newest AXEAVI video</span>
-          </span>
-        </a>
-        <div class="hero-badge">
-          <img src="https://yt3.googleusercontent.com/FnaIc3DV1joDQXZmoiYulYeomKEOdcfc5nA3OOpodP42Z0pbcqU0Gj9kQUN-QGnd-zwoyfc2pA=s240-c-k-c0x00ffffff-no-rj" alt="" width="44" height="44" loading="lazy" decoding="async">
-          <span><b>@RealAxeAviX</b><br>404 subscribers</span>
-        </div>
+      <div class="lead-media">
+        <figure class="frame">
+          <a class="frame-link" id="hero-poster" href="https://www.youtube.com/watch?v=GiXcGa5LN34" target="_blank" rel="noopener" aria-label="Watch the newest AXEAVI video on YouTube">
+            <img id="hero-thumb" src="https://i.ytimg.com/vi/GiXcGa5LN34/maxresdefault.jpg" alt="Thumbnail of the newest AXEAVI video" width="1280" height="720" fetchpriority="high" decoding="async">
+            <span class="frame-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 2v12l10-6z"/></svg></span>
+          </a>
+          <figcaption class="frame-cap">
+            <span class="frame-k">Newest upload <i id="hero-date"></i></span>
+            <span class="frame-t" id="hero-video-title">Minecraft, But EVERY CHUNK Is RANDOM!</span>
+          </figcaption>
+        </figure>
+        <p class="hand"><span aria-hidden="true">&#9679;</span> YouTube <i>/</i> @RealAxeAviX</p>
       </div>
     </div>
   </section>
 
-  <div class="strip" aria-hidden="true">
-    <div class="strip-in">
-      <span>MINECRAFT</span><b>&#9632;</b><span>CHALLENGES</span><b>&#9632;</b><span>SHORTS</span><b>&#9632;</b><span>GAMEPLAY</span><b>&#9632;</b><span>AXEAVI</span><b>&#9632;</b>
-      <span>MINECRAFT</span><b>&#9632;</b><span>CHALLENGES</span><b>&#9632;</b><span>SHORTS</span><b>&#9632;</b><span>GAMEPLAY</span><b>&#9632;</b><span>AXEAVI</span><b>&#9632;</b>
+  <div class="band" aria-hidden="true">
+    <div class="wrap band-in">
+      <span>Minecraft</span><b>&#9670;</b><span>Challenges</span><b>&#9670;</b><span>Shorts</span><b>&#9670;</b><span>Gameplay</span><b>&#9670;</b><span>AXEAVI</span>
     </div>
   </div>
 
-  <!-- VIDEOS -->
-  <section class="videos" id="videos" aria-labelledby="videos-title">
+  <!-- UPLOADS -->
+  <section class="uploads" id="uploads" aria-labelledby="uploads-title">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="label"><span>01</span> Uploads</p>
-        <h2 id="videos-title">Latest from <em>the channel</em></h2>
-        <p class="lead">This list updates by itself. Every new video shows up here without anyone touching the site.</p>
-        <div class="sort" id="video-sort" role="group" aria-label="Sort uploads">
-          <button class="sort-btn is-on" type="button" data-sort="new" aria-pressed="true">Newest</button>
-          <button class="sort-btn" type="button" data-sort="views" aria-pressed="false">Most viewed</button>
+      <header class="sec-head reveal">
+        <p class="sec-no">01 <i>/</i> Uploads</p>
+        <h2 id="uploads-title">The latest, <em>straight from YouTube</em></h2>
+        <p class="sec-sub">This list updates by itself. Every new video shows up here without anyone touching the site.</p>
+        <div class="switch" id="video-sort" role="group" aria-label="Sort uploads">
+          <button class="switch-btn is-on" type="button" data-sort="new" aria-pressed="true">Newest</button>
+          <button class="switch-btn" type="button" data-sort="views" aria-pressed="false">Most viewed</button>
         </div>
-      </div>
+      </header>
 
-      <div class="grid reveal" id="video-grid" aria-live="polite">
-        <p class="status">Loading the newest videos&hellip; <a href="https://www.youtube.com/@RealAxeAviX/videos" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
-      </div>
+      <ol class="rows reveal" id="video-grid" aria-live="polite">
+        <li class="status">Loading the newest videos&hellip; <a href="https://www.youtube.com/@RealAxeAviX/videos" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></li>
+      </ol>
 
-      <div class="more reveal">
-        <a class="btn btn--ghost" href="https://www.youtube.com/@RealAxeAviX/videos" target="_blank" rel="noopener">All videos on YouTube <span aria-hidden="true">&#8599;</span></a>
-      </div>
+      <p class="sec-more reveal">
+        <a class="text-link" href="https://www.youtube.com/@RealAxeAviX/videos" target="_blank" rel="noopener">All videos on YouTube <span aria-hidden="true">&#8599;</span></a>
+      </p>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap about-in">
-      <div class="about-card reveal">
-        <img class="about-logo" src="channel-logo.webp" alt="" width="96" height="96" loading="lazy" decoding="async">
-        <div>
-          <p class="label"><span>02</span> About</p>
-          <h2 id="about-title">Hey, I am <em>AXEAVI.</em></h2>
-          <p>My name is REALAXEAVI. I started this channel in October 2026. Here I upload gameplay videos, mainly Minecraft, along with other exciting games.</p>
-          <p>Expect random chunk worlds, funny challenges and short videos. Every video is made to make you laugh and keep watching until the end.</p>
-        </div>
+      <div class="about-main reveal">
+        <p class="sec-no">02 <i>/</i> About</p>
+        <h2 id="about-title">Hey, I am <em>AXEAVI.</em></h2>
+        <p class="about-lead">My name is REALAXEAVI. I started this channel in October 2026. Here I upload gameplay videos, mainly Minecraft, along with other exciting games.</p>
+        <p>Expect random chunk worlds, funny challenges and short videos. Every video is made to make you laugh and keep watching until the end.</p>
       </div>
 
-      <div class="about-side reveal">
-        <ul class="tiles">
-          <li><b>12</b><span>Videos</span></li>
-          <li><b>23.4K</b><span>Views</span></li>
-          <li><b>404</b><span>Subscribers</span></li>
-          <li><b>2026</b><span>On YouTube since</span></li>
+      <aside class="about-side reveal">
+        <dl class="figures">
+          <div><dt>Videos</dt><dd>12</dd></div>
+          <div><dt>Views</dt><dd>23.4K</dd></div>
+          <div><dt>Subscribers</dt><dd>404</dd></div>
+          <div><dt>On YouTube</dt><dd>2026</dd></div>
+        </dl>
+        <ul class="contact">
+          <li>
+            <span class="contact-k">Email</span>
+            <a class="contact-v" href="mailto:blockcrazez@gmail.com">blockcrazez@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-k">Instagram</span>
+            <a class="contact-v" href="https://www.instagram.com/axeavixd" target="_blank" rel="noopener">@axeavixd <span aria-hidden="true">&#8599;</span></a>
+          </li>
+          <li>
+            <span class="contact-k">Discord</span>
+            <a class="contact-v" href="https://discord.gg/rsprPmKju" target="_blank" rel="noopener">Join the server <span aria-hidden="true">&#8599;</span></a>
+          </li>
         </ul>
-        <ul class="facts">
-          <li>
-            <span class="fact-k">Email</span>
-            <a class="fact-v" href="mailto:blockcrazez@gmail.com">blockcrazez@gmail.com</a>
-          </li>
-          <li>
-            <span class="fact-k">Instagram</span>
-            <a class="fact-v" href="https://www.instagram.com/axeavixd" target="_blank" rel="noopener">@axeavixd <span aria-hidden="true">&#8599;</span></a>
-          </li>
-          <li>
-            <span class="fact-k">Discord</span>
-            <a class="fact-v" href="https://discord.gg/rsprPmKju" target="_blank" rel="noopener">Join the server <span aria-hidden="true">&#8599;</span></a>
-          </li>
-        </ul>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <!-- LINKS -->
-  <section class="cta" id="links" aria-labelledby="cta-title">
-    <div class="wrap cta-in">
-      <div class="reveal">
-        <p class="label label--dark"><span>03</span> Where to find me</p>
-        <h2 id="cta-title">Come hang out<br><em>on the channel.</em></h2>
-        <p class="cta-p">New videos land on YouTube first. Tap subscribe, or send a message if you want to work together.</p>
-        <div class="cta-btns">
-          <a class="btn btn--dark btn--l" href="https://www.youtube.com/@RealAxeAviX?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube <span aria-hidden="true">&#8599;</span></a>
-          <a class="btn btn--ghost btn--l" href="mailto:blockcrazez@gmail.com">Send an email</a>
-        </div>
-        <div class="socials">
-          <a href="https://www.youtube.com/@RealAxeAviX" target="_blank" rel="noopener">YouTube <span aria-hidden="true">&#8599;</span></a>
-          <a href="https://www.instagram.com/axeavixd" target="_blank" rel="noopener">Instagram <span aria-hidden="true">&#8599;</span></a>
-          <a href="https://discord.gg/rsprPmKju" target="_blank" rel="noopener">Discord <span aria-hidden="true">&#8599;</span></a>
-        </div>
+  <!-- CONTACT -->
+  <section class="close" id="contact" aria-labelledby="contact-title">
+    <div class="wrap close-in reveal">
+      <p class="sec-no sec-no--light">03 <i>/</i> Where to find me</p>
+      <h2 id="contact-title" class="close-h">Come hang out<br><em>on the channel.</em></h2>
+      <p class="close-p">New videos land on YouTube first. Tap subscribe, or send a message if you want to work together.</p>
+      <div class="close-actions">
+        <a class="btn btn--accent" href="https://www.youtube.com/@RealAxeAviX?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn btn--line" href="mailto:blockcrazez@gmail.com">Send an email</a>
       </div>
-      <div class="cta-art reveal" aria-hidden="true">
-        <span class="sq sq--1"></span><span class="sq sq--2"></span><span class="sq sq--3"></span>
-        <span class="cta-word">AXEAVI</span>
-      </div>
+      <ul class="close-links">
+        <li><a href="https://www.youtube.com/@RealAxeAviX" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.instagram.com/axeavixd" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://discord.gg/rsprPmKju" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="mailto:blockcrazez@gmail.com">Email</a></li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand brand--f" href="#top" aria-label="AXEAVI - back to top">
-      <img src="channel-logo.webp" alt="" width="32" height="32">
-      <span>AXE<i>AVI</i></span>
+    <a class="mark mark--foot" href="#top" aria-label="AXEAVI - back to top">
+      <img src="channel-logo.webp" alt="" width="28" height="28">
+      <span>AXEAVI</span>
     </a>
     <nav class="foot-nav" aria-label="Footer">
-      <a href="#videos">Videos</a>
+      <a href="#uploads">Uploads</a>
       <a href="#about">About</a>
-      <a href="#links">Links</a>
-      <a href="https://www.youtube.com/@RealAxeAviX" target="_blank" rel="noopener">YouTube &#8599;</a>
-      <a href="https://www.instagram.com/axeavixd" target="_blank" rel="noopener">Instagram &#8599;</a>
-      <a href="https://discord.gg/rsprPmKju" target="_blank" rel="noopener">Discord &#8599;</a>
+      <a href="#contact">Contact</a>
     </nav>
     <p class="foot-note">&copy; <span id="year">2026</span> AXEAVI</p>
   </div>
 </footer>
 
-<script src="script.js?v=1" defer></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>
